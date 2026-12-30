@@ -3,9 +3,9 @@ requires = ["setuptools>=75"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "rsc-wordforge"
+name = "rsc-ogma"
 version = "0.1.0"
-description = "RSC WordForge - Advanced Wordlist Generator"
+description = "RSC Ogma - Advanced Wordlist Generator"
 authors = [
     {name = "Eddy Infante M", email = "eddyinfante@gmail.com"}
 ]
@@ -18,11 +18,11 @@ dependencies = [
 ]
 
 [project.scripts]
-rsc-wordforge = "rscwordforge.cli.main:app"
-rsc-wordforge-gui = "rscwordforge.gui.main:main"
+rsc-ogma = "rscogma.cli.main:app"
+rsc-ogma-gui = "rscogma.gui.main:main"
 
 [tool.setuptools.packages.find]
-include = ["rscwordforge*"]
+include = ["rscogma*"]
 
 [tool.setuptools.package-data]
-rscwordforge = ["assets/*.png"]
+rscogma = ["assets/*.png"]

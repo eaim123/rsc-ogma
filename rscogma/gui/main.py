@@ -9,7 +9,7 @@ from PySide6.QtCore import (
     Signal,
     Slot,
 )
-from PySide6.QtGui import QFont, QIcon
+from PySide6.QtGui import QFont, QIcon, QPixmap
 from PySide6.QtWidgets import (
     QApplication,
     QCheckBox,
@@ -32,13 +32,13 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from rscwordforge.core.generator import (
+from rscogma.core.generator import (
     estimate_combinations,
     estimate_size_bytes,
     human_size,
 )
 
-from rscwordforge.core.pattern import (
+from rscogma.core.pattern import (
     PATTERN_MAP,
     analyze_pattern,
 )
@@ -54,7 +54,7 @@ ASSET_DIR = (
     / "assets"
 )
 
-APP_ICON = ASSET_DIR / "rsc-wordforge.png"
+APP_ICON = ASSET_DIR / "rsc-ogma.png"
 
 LOWERCASE = "abcdefghijklmnopqrstuvwxyz"
 UPPERCASE = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
@@ -326,7 +326,7 @@ class GenerationWorker(QObject):
 # MAIN WINDOW
 # =========================================================
 
-class WordForgeWindow(QMainWindow):
+class OgmaWindow(QMainWindow):
 
     def __init__(self):
 
@@ -336,7 +336,7 @@ class WordForgeWindow(QMainWindow):
         self.worker = None
 
         self.setWindowTitle(
-            f"RSC WordForge {VERSION}"
+            f"RSC Ogma {VERSION}"
         )
 
         if APP_ICON.exists():
@@ -391,9 +391,15 @@ class WordForgeWindow(QMainWindow):
             content
         )
 
-        self.setCentralWidget(
-            scroll
-        )
+        central = QWidget()
+        outer_layout = QVBoxLayout(central)
+
+        outer_layout.setContentsMargins(0, 0, 0, 0)
+        outer_layout.setSpacing(0)
+
+        outer_layout.addWidget(scroll, 1)
+
+        self.setCentralWidget(central)
 
 
         main_layout = QVBoxLayout(
@@ -422,7 +428,7 @@ class WordForgeWindow(QMainWindow):
 
 
         title = QLabel(
-            "RSC WordForge"
+            "RSC Ogma"
         )
 
         title.setObjectName(
@@ -448,11 +454,30 @@ class WordForgeWindow(QMainWindow):
         )
 
 
-        header.addLayout(
-            title_box
+        header.addLayout(title_box, 1)
+
+        ogma_image = QLabel()
+        ogma_image.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        ogma_image.setStyleSheet("background: transparent;")
+
+        pixmap = QPixmap(str(ASSET_DIR / "ogma.png"))
+
+        if not pixmap.isNull():
+            ogma_image.setPixmap(
+                pixmap.scaled(
+                    150, 115,
+                    Qt.AspectRatioMode.KeepAspectRatio,
+                    Qt.TransformationMode.SmoothTransformation
+                )
+            )
+
+        header.addWidget(
+            ogma_image, 0,
+            Qt.AlignmentFlag.AlignCenter
         )
 
-        header.addStretch()
+        version_box = QHBoxLayout()
+        version_box.addStretch()
 
 
         version = QLabel(
@@ -464,9 +489,8 @@ class WordForgeWindow(QMainWindow):
         )
 
 
-        header.addWidget(
-            version
-        )
+        version_box.addWidget(version)
+        header.addLayout(version_box, 1)
 
 
         main_layout.addLayout(
@@ -503,6 +527,26 @@ class WordForgeWindow(QMainWindow):
 
 
         self.mode_combo = QComboBox()
+        self.mode_combo.setStyleSheet('''
+            QComboBox {
+                background-color: #080f15;
+                color: #ffffff;
+                border: 1px solid #304554;
+                border-radius: 4px;
+                padding: 6px;
+                combobox-popup: 0;
+            }
+
+            QComboBox QAbstractItemView {
+                background-color: #0d1720;
+                color: #ffffff;
+                selection-background-color: #009fe3;
+                selection-color: #ffffff;
+                border: 1px solid #304554;
+                outline: none;
+                padding: 0px;
+            }
+        ''')
 
         self.mode_combo.addItem(
             "Combinaciones",
@@ -835,11 +879,11 @@ class WordForgeWindow(QMainWindow):
         )
 
 
-        main_layout.addWidget(
-            footer
-        )
-
         main_layout.addStretch()
+
+        footer.setFixedHeight(36)
+
+        outer_layout.addWidget(footer, 0)
 
 
     # =====================================================
@@ -1639,7 +1683,7 @@ class WordForgeWindow(QMainWindow):
 
             QMessageBox.warning(
                 self,
-                "RSC WordForge",
+                "RSC Ogma",
                 str(exc),
             )
 
@@ -1655,7 +1699,7 @@ class WordForgeWindow(QMainWindow):
 
             QMessageBox.warning(
                 self,
-                "RSC WordForge",
+                "RSC Ogma",
                 "Seleccione un archivo de salida.",
             )
 
@@ -1871,7 +1915,7 @@ class WordForgeWindow(QMainWindow):
 
         QMessageBox.information(
             self,
-            "RSC WordForge",
+            "RSC Ogma",
             (
                 "Wordlist generada correctamente.\n\n"
                 f"Archivo:\n{output}\n\n"
@@ -1922,7 +1966,7 @@ class WordForgeWindow(QMainWindow):
 
         QMessageBox.critical(
             self,
-            "RSC WordForge",
+            "RSC Ogma",
             message,
         )
 
@@ -2070,6 +2114,86 @@ class WordForgeWindow(QMainWindow):
             }
 
             QLineEdit:focus,
+
+            /* RSC Ogma - Dialogs and dropdowns */
+
+            QComboBox QAbstractItemView {
+                background-color: #0d1720;
+                color: #e2e8f0;
+                selection-background-color: #0284c7;
+                selection-color: #ffffff;
+                border: 1px solid #304554;
+                outline: none;
+            }
+
+
+            QComboBox QAbstractItemView::item {
+                background-color: #0d1720;
+                color: #e2e8f0;
+                padding: 6px;
+                min-height: 24px;
+            }
+
+            QComboBox QAbstractItemView::item:selected {
+                background-color: #0284c7;
+                color: #ffffff;
+            }
+
+            QComboBox QAbstractItemView::item:hover {
+                background-color: #075985;
+                color: #ffffff;
+            }
+
+            QComboBox QFrame {
+                background-color: #0d1720;
+                border: none;
+            }
+
+            QComboBox::drop-down {
+                background-color: #0d1720;
+                border: none;
+                width: 24px;
+            }
+
+            QFileDialog {
+                background-color: #0d1720;
+                color: #e2e8f0;
+            }
+
+            QFileDialog QLabel {
+                color: #e2e8f0;
+            }
+
+            QFileDialog QTreeView,
+            QFileDialog QListView,
+            QFileDialog QTableView {
+                background-color: #080f15;
+                alternate-background-color: #101c26;
+                color: #e2e8f0;
+                selection-background-color: #0284c7;
+                selection-color: #ffffff;
+                border: 1px solid #304554;
+            }
+
+            QFileDialog QHeaderView::section {
+                background-color: #15232e;
+                color: #e2e8f0;
+                border: 1px solid #304554;
+                padding: 5px;
+            }
+
+            QFileDialog QToolButton {
+                background-color: #15232e;
+                color: #e2e8f0;
+                border: 1px solid #304554;
+                border-radius: 4px;
+                padding: 5px;
+            }
+
+            QFileDialog QToolButton:hover {
+                background-color: #0284c7;
+            }
+
             QComboBox:focus,
             QSpinBox:focus {
                 border: 1px solid #00a8ff;
@@ -2182,7 +2306,7 @@ def main():
     )
 
     app.setApplicationName(
-        "RSC WordForge"
+        "RSC Ogma"
     )
 
     if APP_ICON.exists():
@@ -2197,9 +2321,19 @@ def main():
         )
     )
 
-    window = WordForgeWindow()
+    app.setStyle("Fusion")
+
+    window = OgmaWindow()
 
     window.show()
+
+    # Centrar la ventana en el escritorio
+    screen = window.screen()
+    if screen is not None:
+        geometry = screen.availableGeometry()
+        frame = window.frameGeometry()
+        frame.moveCenter(geometry.center())
+        window.move(frame.topLeft())
 
     sys.exit(
         app.exec()

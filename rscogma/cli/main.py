@@ -7,7 +7,7 @@ import typer
 from rich.console import Console
 from rich.panel import Panel
 
-from rscwordforge.core.generator import (
+from rscogma.core.generator import (
     DEFAULT_SAFE_LIMIT_BYTES,
     estimate_combinations,
     estimate_size_bytes,
@@ -15,18 +15,18 @@ from rscwordforge.core.generator import (
     human_size,
 )
 
-from rscwordforge.core.charsets import (
+from rscogma.core.charsets import (
     get_preset,
 )
 
-from rscwordforge.core.pattern import (
+from rscogma.core.pattern import (
     analyze_pattern,
     generate_pattern_wordlist,
 )
 
 
 app = typer.Typer(
-    help="RSC WordForge - Advanced Wordlist Generator"
+    help="RSC Ogma - Advanced Wordlist Generator"
 )
 
 console = Console()
@@ -34,7 +34,7 @@ console = Console()
 
 @app.command()
 def start():
-    """Launch the RSC WordForge graphical interface."""
+    """Launch the RSC Ogma graphical interface."""
 
     try:
         env = os.environ.copy()
@@ -42,13 +42,13 @@ def start():
         if getattr(sys, "frozen", False):
             command = [
                 sys.executable,
-                "__rsc_wordforge_gui__",
+                "__rsc_ogma_gui__",
             ]
         else:
             command = [
                 sys.executable,
                 "-m",
-                "rscwordforge.gui.main",
+                "rscogma.gui.main",
             ]
 
         subprocess.Popen(
@@ -61,23 +61,23 @@ def start():
         )
 
         console.print(
-            "[green]RSC WordForge iniciado en segundo plano.[/green]"
+            "[green]RSC Ogma iniciado en segundo plano.[/green]"
         )
 
     except Exception as exc:
         console.print(
-            f"[red]Error al iniciar RSC WordForge:[/red] {exc}"
+            f"[red]Error al iniciar RSC Ogma:[/red] {exc}"
         )
         raise typer.Exit(code=1)
 
 
 @app.command()
 def version():
-    """Show RSC WordForge version."""
+    """Show RSC Ogma version."""
 
     console.print(
         Panel.fit(
-            "[bold]RSC WordForge[/bold]\n"
+            "[bold]RSC Ogma[/bold]\n"
             "Version: 0.1.0\n"
             "Advanced Wordlist Generator\n"
             "Routing • Switching • Cyber\n"
@@ -92,7 +92,7 @@ def status():
     """Show currently available modules."""
 
     console.print(
-        "[bold]RSC WordForge Status[/bold]"
+        "[bold]RSC Ogma Status[/bold]"
     )
 
     console.print()
@@ -210,14 +210,14 @@ def estimate(
 
     console.print(
         Panel.fit(
-            "[bold]RSC WordForge - Estimate[/bold]\n\n"
+            "[bold]RSC Ogma - Estimate[/bold]\n\n"
             f"Minimum length : {minimum}\n"
             f"Maximum length : {maximum}\n"
             f"Source         : {source}\n"
             f"Charset size   : {len(resolved_charset)}\n"
             f"Combinations   : {combinations:,}\n"
             f"Estimated size : {human_size(estimated_bytes)}",
-            title="WordForge",
+            title="Ogma",
         )
     )
 
@@ -292,7 +292,7 @@ def generate(
 
     console.print(
         Panel.fit(
-            "[bold]RSC WordForge - Generation Plan[/bold]\n\n"
+            "[bold]RSC Ogma - Generation Plan[/bold]\n\n"
             f"Minimum length : {minimum}\n"
             f"Maximum length : {maximum}\n"
             f"Source         : {source}\n"
@@ -300,7 +300,7 @@ def generate(
             f"Combinations   : {combinations:,}\n"
             f"Estimated size : {human_size(estimated_bytes)}\n"
             f"Output         : {output}",
-            title="WordForge",
+            title="Ogma",
         )
     )
 
@@ -341,7 +341,7 @@ def generate(
             f"Output        : {result['output']}\n"
             f"Words written : {result['written']:,}\n"
             f"File size     : {human_size(result['file_size'])}",
-            title="RSC WordForge",
+            title="RSC Ogma",
         )
     )
 
@@ -383,13 +383,13 @@ def pattern(
 
     console.print(
         Panel.fit(
-            "[bold]RSC WordForge - Pattern Plan[/bold]\n\n"
+            "[bold]RSC Ogma - Pattern Plan[/bold]\n\n"
             f"Pattern            : {template}\n"
             f"Variable positions : {analysis['variable_positions']}\n"
             f"Combinations       : {analysis['combinations']:,}\n"
             f"Estimated size     : {analysis['estimated_size_human']}\n"
             f"Output             : {output}",
-            title="WordForge",
+            title="Ogma",
         )
     )
 
@@ -429,7 +429,7 @@ def pattern(
             f"Output        : {result['output']}\n"
             f"Words written : {result['written']:,}\n"
             f"File size     : {human_size(result['file_size'])}",
-            title="RSC WordForge",
+            title="RSC Ogma",
         )
     )
 

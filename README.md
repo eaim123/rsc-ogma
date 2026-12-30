@@ -1,8 +1,8 @@
-# RSC WordForge
+# RSC Ogma
 
 **Advanced Wordlist Generator**
 
-RSC WordForge es una herramienta educativa para la generación de wordlists mediante combinaciones, patrones y conjuntos de caracteres personalizados.
+RSC Ogma es una herramienta educativa para la generación de wordlists mediante combinaciones, patrones y conjuntos de caracteres personalizados.
 
 Desarrollado por **Eddy Infante M**
 
@@ -34,7 +34,7 @@ RSC • Routing • Switching • Cyber
 
 ## Patrones
 
-RSC WordForge utiliza los siguientes símbolos:
+RSC Ogma utiliza los siguientes símbolos:
 
     @  = letras minúsculas
     ,  = letras mayúsculas
@@ -43,7 +43,7 @@ RSC WordForge utiliza los siguientes símbolos:
 
 Ejemplo:
 
-    rsc-wordforge pattern \
+    rsc-ogma pattern \
         --template "@@%%" \
         --output wordlist.txt
 
@@ -63,7 +63,7 @@ Antes de generar una wordlist puede calcular la cantidad de combinaciones y el t
 
 Ejemplo:
 
-    rsc-wordforge estimate \
+    rsc-ogma estimate \
         --min 6 \
         --max 6 \
         --preset alnum
@@ -74,7 +74,7 @@ Ejemplo:
 
 Ejemplo utilizando números:
 
-    rsc-wordforge generate \
+    rsc-ogma generate \
         --min 4 \
         --max 4 \
         --preset digits \
@@ -90,7 +90,7 @@ Primero actualice los repositorios:
 
 Después instale el paquete Debian:
 
-    sudo apt install ./rsc-wordforge_0.1.0_amd64.deb
+    sudo apt install ./rsc-ogma_0.1.0_amd64.deb
 
 ---
 
@@ -98,9 +98,9 @@ Después instale el paquete Debian:
 
 Ejecute:
 
-    rsc-wordforge start
+    rsc-ogma start
 
-RSC WordForge se inicia en segundo plano.
+RSC Ogma se inicia en segundo plano.
 
 También puede abrir la aplicación directamente desde el menú de aplicaciones de Kali Linux.
 
@@ -110,7 +110,7 @@ También puede abrir la aplicación directamente desde el menú de aplicaciones 
 
 Para consultar la ayuda:
 
-    rsc-wordforge --help
+    rsc-ogma --help
 
 Comandos principales:
 
@@ -125,7 +125,7 @@ Comandos principales:
 
 ## Versión
 
-RSC WordForge 0.1.0
+RSC Ogma 0.1.0
 
 ---
 
@@ -133,7 +133,7 @@ RSC WordForge 0.1.0
 
 Archivo:
 
-    rsc-wordforge_0.1.0_amd64.deb
+    rsc-ogma_0.1.0_amd64.deb
 
 SHA-256:
 
@@ -143,6 +143,6 @@ SHA-256:
 
 ## Propósito
 
-RSC WordForge forma parte de la familia de herramientas educativas RSC.
+RSC Ogma forma parte de la familia de herramientas educativas RSC.
 
 Está orientado al aprendizaje, experimentación y uso en laboratorios controlados de ciberseguridad.

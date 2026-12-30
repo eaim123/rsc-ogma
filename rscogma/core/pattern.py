@@ -1,7 +1,7 @@
 from itertools import product
 from pathlib import Path
 
-from rscwordforge.core.generator import human_size
+from rscogma.core.generator import human_size
 
 
 LOWERCASE = "abcdefghijklmnopqrstuvwxyz"

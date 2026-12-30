@@ -24,9 +24,9 @@ PYVERSION
 )"
 
 ARCH="amd64"
-PACKAGE_NAME="rsc-wordforge"
+PACKAGE_NAME="rsc-ogma"
 
-BUILD_ROOT="$PROJECT_DIR/packaging/rsc-wordforge-deb"
+BUILD_ROOT="$PROJECT_DIR/packaging/rsc-ogma-deb"
 
 PYI_BUILD="$PROJECT_DIR/build-pyinstaller"
 PYI_DIST="$PROJECT_DIR/dist-pyinstaller"
@@ -34,12 +34,12 @@ PYI_DIST="$PROJECT_DIR/dist-pyinstaller"
 DEB_DIST="$PROJECT_DIR/dist-deb"
 DEB_FILE="$DEB_DIST/${PACKAGE_NAME}_${VERSION}_${ARCH}.deb"
 
-TMP_DPKG="$HOME/tmp-dpkg-wordforge"
+TMP_DPKG="$HOME/tmp-dpkg-ogma"
 
 
 echo
 echo "========================================================="
-echo " RSC WordForge - Portable Debian Builder"
+echo " RSC Ogma - Portable Debian Builder"
 echo " Version: $VERSION"
 echo " Desarrollado por: Eddy Infante M"
 echo "========================================================="
@@ -77,12 +77,12 @@ echo "      OK: entorno válido"
 echo "[2/10] Validando Python..."
 
 "$PYTHON" -m py_compile \
-    rsc_wordforge_runtime.py \
-    rscwordforge/cli/main.py \
-    rscwordforge/gui/main.py \
-    rscwordforge/core/generator.py \
-    rscwordforge/core/pattern.py \
-    rscwordforge/core/charsets.py
+    rsc_ogma_runtime.py \
+    rscogma/cli/main.py \
+    rscogma/gui/main.py \
+    rscogma/core/generator.py \
+    rscogma/core/pattern.py \
+    rscogma/core/charsets.py
 
 echo "      OK: código válido"
 
@@ -102,7 +102,7 @@ rm -rf "$PYI_DIST"
 mkdir -p "$DEB_DIST"
 
 mkdir -p "$BUILD_ROOT/DEBIAN"
-mkdir -p "$BUILD_ROOT/opt/rsc-wordforge/app"
+mkdir -p "$BUILD_ROOT/opt/rsc-ogma/app"
 mkdir -p "$BUILD_ROOT/usr/bin"
 mkdir -p "$BUILD_ROOT/usr/share/applications"
 mkdir -p "$BUILD_ROOT/usr/share/icons/hicolor/256x256/apps"
@@ -118,21 +118,21 @@ echo "[4/10] Construyendo aplicación autocontenida..."
     --noconfirm \
     --clean \
     --onedir \
-    --name rsc-wordforge \
+    --name rsc-ogma \
     --distpath "$PYI_DIST" \
     --workpath "$PYI_BUILD" \
     --specpath "$PROJECT_DIR" \
     --add-data \
-    "$PROJECT_DIR/rscwordforge/assets:rscwordforge/assets" \
+    "$PROJECT_DIR/rscogma/assets:rscogma/assets" \
     --collect-all PySide6 \
-    --hidden-import rscwordforge.gui.main \
-    --hidden-import rscwordforge.cli.main \
-    --hidden-import rscwordforge.core.generator \
-    --hidden-import rscwordforge.core.pattern \
-    --hidden-import rscwordforge.core.charsets \
-    "$PROJECT_DIR/rsc_wordforge_runtime.py"
+    --hidden-import rscogma.gui.main \
+    --hidden-import rscogma.cli.main \
+    --hidden-import rscogma.core.generator \
+    --hidden-import rscogma.core.pattern \
+    --hidden-import rscogma.core.charsets \
+    "$PROJECT_DIR/rsc_ogma_runtime.py"
 
-if [ ! -x "$PYI_DIST/rsc-wordforge/rsc-wordforge" ]; then
+if [ ! -x "$PYI_DIST/rsc-ogma/rsc-ogma" ]; then
     echo "ERROR: no se generó la aplicación onedir."
     exit 1
 fi
@@ -147,11 +147,11 @@ echo "      OK: aplicación generada"
 echo "[5/10] Copiando aplicación..."
 
 cp -a \
-    "$PYI_DIST/rsc-wordforge/." \
-    "$BUILD_ROOT/opt/rsc-wordforge/app/"
+    "$PYI_DIST/rsc-ogma/." \
+    "$BUILD_ROOT/opt/rsc-ogma/app/"
 
 chmod 755 \
-    "$BUILD_ROOT/opt/rsc-wordforge/app/rsc-wordforge"
+    "$BUILD_ROOT/opt/rsc-ogma/app/rsc-ogma"
 
 
 # ---------------------------------------------------------
@@ -160,13 +160,13 @@ chmod 755 \
 
 echo "[6/10] Creando launcher..."
 
-cat > "$BUILD_ROOT/usr/bin/rsc-wordforge" <<'LAUNCHER'
+cat > "$BUILD_ROOT/usr/bin/rsc-ogma" <<'LAUNCHER'
 #!/bin/sh
 
-APP="/opt/rsc-wordforge/app/rsc-wordforge"
+APP="/opt/rsc-ogma/app/rsc-ogma"
 
 if [ ! -x "$APP" ]; then
-    echo "ERROR: RSC WordForge no está disponible."
+    echo "ERROR: RSC Ogma no está disponible."
     exit 1
 fi
 
@@ -174,7 +174,7 @@ exec "$APP" "$@"
 LAUNCHER
 
 chmod 755 \
-    "$BUILD_ROOT/usr/bin/rsc-wordforge"
+    "$BUILD_ROOT/usr/bin/rsc-ogma"
 
 
 # ---------------------------------------------------------
@@ -184,13 +184,13 @@ chmod 755 \
 echo "[7/10] Creando metadata Debian..."
 
 cat > "$BUILD_ROOT/DEBIAN/control" <<EOFCONTROL
-Package: rsc-wordforge
+Package: rsc-ogma
 Version: $VERSION
 Section: utils
 Priority: optional
 Architecture: $ARCH
 Maintainer: Eddy Infante M
-Description: RSC WordForge - Advanced Wordlist Generator
+Description: RSC Ogma - Advanced Wordlist Generator
  Educational wordlist generation toolkit with combinations,
  patterns, size estimation, graphical interface and CLI.
 EOFCONTROL
@@ -202,27 +202,27 @@ EOFCONTROL
 
 echo "[8/10] Creando integración gráfica..."
 
-cat > "$BUILD_ROOT/usr/share/applications/rsc-wordforge.desktop" <<'EOFDESKTOP'
+cat > "$BUILD_ROOT/usr/share/applications/rsc-ogma.desktop" <<'EOFDESKTOP'
 [Desktop Entry]
 Type=Application
-Name=RSC WordForge
+Name=RSC Ogma
 Comment=Advanced Wordlist Generator
-Exec=rsc-wordforge start
-Icon=rsc-wordforge
+Exec=rsc-ogma start
+Icon=rsc-ogma
 Terminal=false
 Categories=Education;Development;Security;
 StartupNotify=true
 EOFDESKTOP
 
 chmod 644 \
-    "$BUILD_ROOT/usr/share/applications/rsc-wordforge.desktop"
+    "$BUILD_ROOT/usr/share/applications/rsc-ogma.desktop"
 
 cp \
-    rscwordforge/assets/rsc-wordforge.png \
-    "$BUILD_ROOT/usr/share/icons/hicolor/256x256/apps/rsc-wordforge.png"
+    rscogma/assets/rsc-ogma.png \
+    "$BUILD_ROOT/usr/share/icons/hicolor/256x256/apps/rsc-ogma.png"
 
 chmod 644 \
-    "$BUILD_ROOT/usr/share/icons/hicolor/256x256/apps/rsc-wordforge.png"
+    "$BUILD_ROOT/usr/share/icons/hicolor/256x256/apps/rsc-ogma.png"
 
 
 # ---------------------------------------------------------
@@ -258,7 +258,7 @@ echo "===== COMPROBACIÓN DE DEPENDENCIA DEL PYTHON DEL SISTEMA ====="
 
 if grep -Rqs '/usr/bin/python3' \
     "$BUILD_ROOT/usr/bin" \
-    "$BUILD_ROOT/opt/rsc-wordforge/app"
+    "$BUILD_ROOT/opt/rsc-ogma/app"
 then
     echo "ALERTA: se encontró una referencia a /usr/bin/python3"
 else
